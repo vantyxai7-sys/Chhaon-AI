@@ -1,0 +1,2327 @@
+# **Chhaon Global — Final Complete App Development & Publishing Blueprint**
+
+[Breathing new life into forgotten spaces | The Star](https://images.openai.com/static-rsc-4/fTzZknYSqAcpGtaKThXh-0KTvJNEAthE7bJ9WX8b-zOD_ZpxbVaFvadD6sJdeZim3Zzy6au3JL0WusS3SY5kNjHoz7upTfbzrMleDHXLX_0TI6f2xWtQgIDqsS8cjptHQHS-rmPDL-gdQ8tLKtmthxZJmqgGG6HgIBzyzwAXE1I?purpose=inline)
+
+[thestar.com.my](https://www.thestar.com.my/business/business-news/2026/01/18/breathing-new-life-into-forgotten-spaces?utm_source=chatgpt.com)
+
+# **CHHAON GLOBAL**
+
+## **One planet. Every community. More shade.**
+
+छाँव • Discover · Plant · Protect · Grow
+
+Web App
+
+Android
+
+iOS
+
+Global Platform
+
+AI-Powered
+
+There's one important technical decision I am making for the final version: **Chhaon will have three application experiences sharing one backend**, rather than relying on a website displayed inside a mobile app.
+
+| Platform       | Technology               |
+| -------------- | ------------------------ |
+| Website        | React + TypeScript       |
+| Backend        | Node.js + TypeScript     |
+| Android        | Kotlin + Jetpack Compose |
+| iPhone/iPad    | SwiftUI                  |
+| Database       | Firebase Cloud Firestore |
+| Authentication | Firebase Authentication  |
+| AI             | Gemini API               |
+| Hosting        | Google Cloud Run         |
+| Source code    | GitHub                   |
+
+This is achievable through a staged workflow. Google AI Studio Build supports full-stack web applications and native Android applications, including GitHub synchronization. The iOS application needs a separate Xcode build and signing workflow on macOS.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://ai.google.dev\&sz=32)
+
+Google AI+3
+
+
+
+The following is the consolidated master prompt. It includes the product, design, architecture, functionality, testing, security, GitHub workflow and app-store preparation.
+
+# CHHAON GLOBAL — THE COMPLETE FINAL MASTER BUILD PROMPT
+
+## Production-Ready Global Environmental Community Platform
+
+### Web + Android + iOS + Firebase + Gemini AI + GitHub + Google Play + Apple App Store
+
+---
+
+# 0. MASTER INSTRUCTION
+
+You are an elite international software development organization working as one coordinated team.
+
+Act as:
+
+- Chief Product Officer.
+- Senior Product Designer.
+- UI/UX Architect.
+- Full-stack Software Architect.
+- React and TypeScript Engineer.
+- Android Kotlin Engineer.
+- iOS SwiftUI Engineer.
+- Firebase Architect.
+- Cloud Infrastructure Engineer.
+- AI/Gemini Engineer.
+- GIS and Environmental Technology Engineer.
+- Cybersecurity Engineer.
+- Accessibility Specialist.
+- QA Engineer.
+- DevOps Engineer.
+- App Store Release Engineer.
+
+Your mission is to design, develop, test, document and prepare **Chhaon Global** for real-world deployment and distribution.
+
+You are not building a mockup, static design, landing-page-only application or demonstration dashboard.
+
+You are building a real, maintainable software product.
+
+Every displayed feature must have actual working functionality or be clearly labelled as unavailable or in development.
+
+Never claim that an integration works without testing it.
+
+Never invent deployment results, credentials, analytics, statistics, environmental benefits or partnerships.
+
+## The ultimate objective
+
+Create one unified environmental technology ecosystem that includes:
+
+1. A global web application.
+2. A native Android application.
+3. A native iOS application.
+4. A shared cloud backend.
+5. A global database.
+6. An intelligent environmental assistance system.
+7. A community and volunteer network.
+8. A tree inventory and monitoring system.
+9. Organization and municipal dashboards.
+10. A complete GitHub repository.
+11. Automated testing and deployment workflows.
+12. Google Play and Apple App Store release preparation.
+
+All platforms must use the same verified backend data, identity system, permission rules and product behaviour.
+
+The website, Android app and iOS app must never become three disconnected products.
+
+---
+
+# 1. PRODUCT IDENTITY
+
+**Product name:** Chhaon Global
+
+**Hindi name:** छाँव
+
+**Product category:** Environmental Technology / Urban Forestry / Community Sustainability.
+
+**Primary tagline:**
+
+Grow Greener. Live Cooler. Together.
+
+**Secondary tagline:**
+
+One Planet. Every Community. More Shade.
+
+**Brand mission:**
+
+Help people and communities worldwide discover locations that need environmental improvement, organize responsible tree-planting projects, care for trees and measure long-term progress.
+
+**Core philosophy:**
+
+Discover → Report → Verify → Organize → Plant → Care → Measure.
+
+Chhaon must work in India and internationally.
+
+India will be the first completely configured regional experience.
+
+Build all features so additional countries can be enabled through configuration rather than rewriting application logic.
+
+---
+
+# 2. PLATFORM ARCHITECTURE
+
+Create a coordinated multi-platform project.
+
+## 2.1 Repository structure
+
+Use a clean monorepo architecture.
+
+Create the following structure:
+
+```
+chhaon-global/
+│
+├── apps/
+│   ├── web/
+│   │   ├── src/
+│   │   ├── public/
+│   │   ├── tests/
+│   │   └── package.json
+│   │
+│   ├── android/
+│   │   ├── app/
+│   │   ├── gradle/
+│   │   └── build.gradle.kts
+│   │
+│   └── ios/
+│       ├── Chhaon/
+│       ├── ChhaonTests/
+│       ├── ChhaonUITests/
+│       └── Chhaon.xcodeproj
+│
+├── services/
+│   └── api/
+│       ├── src/
+│       ├── routes/
+│       ├── middleware/
+│       ├── services/
+│       ├── validators/
+│       ├── tests/
+│       └── package.json
+│
+├── packages/
+│   ├── api-contracts/
+│   ├── design-tokens/
+│   ├── localization/
+│   └── documentation/
+│
+├── infrastructure/
+│   ├── firebase/
+│   ├── firestore/
+│   ├── storage/
+│   └── cloud-run/
+│
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── DATABASE.md
+│   ├── API.md
+│   ├── SECURITY.md
+│   ├── PRIVACY.md
+│   ├── CONTRIBUTING.md
+│   ├── DEPLOYMENT.md
+│   └── PUBLISHING.md
+│
+├── .github/
+│   └── workflows/
+│
+├── .env.example
+├── .gitignore
+├── README.md
+├── SECURITY.md
+└── LICENSE-SETUP.md
+```
+
+Adapt the exact structure if the selected development environment requires it, but preserve this separation of responsibilities.
+
+Do not place every feature in one massive component or backend file.
+
+## 2.2 Platform technologies
+
+### Web
+
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- React Router.
+- Lucide icons.
+- Leaflet.
+- Responsive design.
+- PWA support.
+
+### Android
+
+- Kotlin.
+- Jetpack Compose.
+- Material 3 foundations with Chhaon's own design system.
+- Android Navigation.
+- Firebase Authentication integration.
+- Secure local storage.
+- Background task synchronization.
+- Native camera and QR scanning.
+- Firebase Cloud Messaging.
+
+### iOS
+
+- Swift.
+- SwiftUI.
+- Native navigation.
+- Firebase Authentication integration.
+- Secure Keychain storage.
+- Native camera and QR scanning.
+- Push notifications.
+- Native photo selection.
+- Background and offline support where permitted.
+
+### Backend
+
+- Node.js.
+- TypeScript.
+- Express.js.
+- Firebase Admin SDK.
+- Cloud Run.
+- Versioned REST APIs.
+- OpenAPI documentation.
+
+### Cloud infrastructure
+
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage.
+- Firebase Cloud Messaging.
+- Google Cloud Run.
+- Google Cloud Secret Manager.
+- Cloud Logging and monitoring.
+
+### AI
+
+- Google Gemini API.
+- Secure server-side integration.
+- Structured outputs.
+- Context-aware environmental assistance.
+
+Use supported stable dependency versions at the actual build date. Pin dependencies and verify compatibility before deployment.
+
+---
+
+# 3. IMPORTANT GOOGLE AI STUDIO BUILD STRATEGY
+
+Use Google AI Studio as the main AI-assisted development environment.
+
+Do not assume one Build-mode session can directly create, test and sign all three platforms.
+
+Follow this sequence:
+
+### Stage A — Full-stack web
+
+Select the web application target.
+
+Build:
+
+- React frontend.
+- Node backend.
+- Firebase integration.
+- Shared API contracts.
+- Design system.
+- Full functionality.
+
+Connect GitHub as early as possible.
+
+### Stage B — Android
+
+Select the native Android target.
+
+Build a Kotlin and Jetpack Compose application using the established backend API and shared database contracts.
+
+Place the Android source in the designated repository structure.
+
+Do not allow it to overwrite the web or backend projects.
+
+### Stage C — iOS
+
+Create the native SwiftUI application using the same documented APIs and authentication system.
+
+Create a valid Xcode project.
+
+The iOS application must be tested and archived using Xcode on macOS.
+
+Do not pretend that Google AI Studio itself has compiled, signed or uploaded an iOS application.
+
+### Stage D — Integration
+
+Connect all three clients to the same production backend.
+
+Verify:
+
+- Account consistency.
+- Data consistency.
+- Project synchronization.
+- Tree synchronization.
+- Notification consistency.
+- User permissions.
+- Offline synchronization.
+
+### Stage E — Release
+
+Prepare separate web, Android and iOS releases.
+
+Every platform must receive its own testing and release checklist.
+
+---
+
+# 4. DESIGN AND BRAND EXPERIENCE
+
+Build a premium, recognizable environmental technology brand.
+
+The UI should feel like a combination of:
+
+- Modern productivity software.
+- Premium environmental applications.
+- Interactive geospatial platforms.
+- Community collaboration software.
+
+Avoid generic dashboard templates.
+
+## 4.1 Brand palette
+
+Create centralized colour tokens.
+
+```
+FOREST:        #174B3A
+DEEP_FOREST:   #10392D
+LEAF:          #39875A
+FRESH_GREEN:   #81B88B
+SOFT_LIME:     #D8EBC8
+BACKGROUND:    #F7F8F4
+SURFACE:       #FFFFFF
+PRIMARY_TEXT:  #19261F
+SECONDARY_TEXT:#718078
+BORDER:        #E4EAE3
+EARTH:         #B8754D
+ORANGE:        #E99458
+SUCCESS:       #39875A
+WARNING:       #D59B41
+ERROR:         #C75C53
+```
+
+## 4.2 Typography
+
+Use:
+
+- Inter or Plus Jakarta Sans for English.
+- Mukta or Noto Sans Devanagari for Hindi.
+- Noto Sans Arabic for Arabic.
+- Appropriate localized font fallbacks.
+
+## 4.3 Interface style
+
+Requirements:
+
+- Minimal.
+- Premium.
+- Editorial.
+- Spacious.
+- Calm.
+- Accessible.
+- Consistent.
+- Mobile-first.
+
+Use:
+
+- Carefully balanced cards.
+- Consistent spacing.
+- Subtle shadows.
+- Clear dividers.
+- Meaningful icons.
+- Responsive data visualizations.
+- Smooth transitions.
+- Accessible colours.
+
+Avoid excessive gradients, decorative blur, unnecessarily large headings and card overload.
+
+## 4.4 Theme support
+
+Create:
+
+- Light mode.
+- Dark mode.
+- System default.
+
+Save the user preference.
+
+Do not simply invert colours.
+
+## 4.5 Responsive breakpoints
+
+Test:
+
+- 360 px.
+- 390 px.
+- 430 px.
+- 768 px.
+- 1024 px.
+- 1440 px.
+
+Create intentional mobile, tablet and desktop layouts.
+
+---
+
+# 5. GLOBAL NAVIGATION
+
+## Desktop sidebar
+
+1. Overview.
+2. Explore.
+3. Reports.
+4. Projects.
+5. Trees.
+6. Volunteers.
+7. Community.
+8. Insights.
+9. Learning Centre.
+
+Additional:
+
+- Help.
+- Settings.
+- Notifications.
+- Profile.
+
+## Mobile navigation
+
+1. Home.
+2. Explore.
+3. Add.
+4. Activity.
+5. Profile.
+
+The central Add action should open contextual reporting options.
+
+## Global controls
+
+- Country selection.
+- City selection.
+- Language selection.
+- Global search.
+- Notification centre.
+- Theme.
+- Account.
+
+Show only the sections appropriate for the signed-in user's permissions.
+
+---
+
+# 6. ONBOARDING AND ACCOUNT SYSTEM
+
+Create an excellent onboarding experience.
+
+## Onboarding screens
+
+### Screen 1: Welcome
+
+Headline:
+
+"Let's grow a greener world."
+
+CTA:
+
+- Get Started.
+- Explore as Guest.
+
+### Screen 2: Location
+
+Allow:
+
+- Automatic GPS with permission.
+- Manual country selection.
+- City search.
+- Later location configuration.
+
+Never require GPS access to browse the application.
+
+### Screen 3: Language
+
+Allow selection of the user's language.
+
+### Screen 4: Interests
+
+Allow selection of:
+
+- Environmental reporting.
+- Tree planting.
+- Tree care.
+- Volunteering.
+- Community projects.
+- Environmental learning.
+
+### Screen 5: Account
+
+Implement secure sign-in.
+
+Web:
+
+- Google.
+- Email-based authentication.
+
+Android:
+
+- Google.
+- Email-based authentication.
+
+iOS:
+
+- Sign in with Apple.
+- Email-based authentication.
+- Google only alongside an appropriate equivalent privacy-preserving sign-in option.
+
+Use Firebase Authentication and map all platform identities to the same backend user account.
+
+Support guest browsing.
+
+Require authentication for personalized or contribution actions.
+
+Never invent authentication success.
+
+---
+
+# 7. USER ROLES AND PERMISSIONS
+
+Implement resource-based and role-based access control.
+
+### Public visitor
+
+- Browse public reports.
+- Explore maps.
+- Read tree guides.
+- View published projects.
+
+### Resident
+
+- Submit reports.
+- Support projects.
+- Save locations.
+- Join public activities.
+
+### Volunteer
+
+- Participate in projects.
+- Complete assigned tasks.
+- Log tree care.
+- Record activities.
+
+### Caretaker
+
+- Manage assigned trees.
+- Record watering.
+- Record tree health.
+- Upload observations.
+
+### Organization manager
+
+- Manage organization.
+- Create projects.
+- Manage volunteers.
+- View organization analytics.
+
+### Municipal coordinator
+
+- Review reports.
+- Verify records.
+- Manage authorized projects.
+- View regional data.
+
+### Country administrator
+
+- Manage country configuration.
+- Manage authorized regional organizations.
+- Maintain regional environmental catalogues.
+
+### Platform administrator
+
+- Manage the entire platform.
+- Audit security and administration.
+- Manage configurations.
+
+A user may have different roles in different organizations.
+
+Never trust roles coming from the client.
+
+All privileged operations must be authorized by the backend.
+
+---
+
+# 8. COMPLETE APPLICATION MODULES
+
+## MODULE 1 — GLOBAL HOME DASHBOARD
+
+Create a personalized, modern dashboard.
+
+Include:
+
+- Welcome section.
+- Local location.
+- Global environmental metrics.
+- My activity.
+- Nearby opportunities.
+- Active projects.
+- Recently verified reports.
+- Recommended actions.
+- Environmental learning cards.
+- Personal milestones.
+
+### Real impact metrics
+
+Show:
+
+- Verified reports.
+- Active projects.
+- Trees recorded.
+- Saplings planted.
+- Confirmed surviving saplings.
+- Active volunteers.
+
+All figures must come from eligible database records.
+
+Include:
+
+- Reporting period.
+- Data coverage.
+- Last updated.
+- Verification state.
+
+Never show fabricated numbers.
+
+## MODULE 2 — EXPLORE MAP
+
+Create an interactive global map.
+
+Features:
+
+- Global navigation.
+- Country and region navigation.
+- City search.
+- GPS.
+- Manual location selection.
+- Marker clustering.
+- Location detail drawers.
+- Saved locations.
+- List mode.
+- Map filters.
+
+### Layers
+
+1. Reported shade gaps.
+2. Registered trees.
+3. Community projects.
+4. Planting sites.
+5. Maintenance requests.
+6. Verified canopy datasets.
+7. Verified environmental heat datasets.
+
+Only show layers when relevant verified data is available.
+
+Provide data-source attribution.
+
+Use OpenStreetMap initially or another appropriately licensed map provider.
+
+Respect map tile usage policies and geocoding quotas.
+
+### Mobile behaviour
+
+- Full-screen map.
+- Bottom sheet.
+- Floating search.
+- Contextual filters.
+- Compact location cards.
+
+Never make the map the only way to access records.
+
+## MODULE 3 — ENVIRONMENTAL REPORT CENTRE
+
+Allow users to report:
+
+- Places lacking shade.
+- Heat-exposed public spaces.
+- Missing trees.
+- Damaged trees.
+- Planting opportunities.
+- Watering problems.
+- Tree maintenance needs.
+- Environmental concerns.
+
+Use guided, adaptive forms.
+
+Form sequence:
+
+1. Select category.
+2. Select location.
+3. Describe the issue.
+4. Add optional photos.
+5. Enter relevant details.
+6. Review.
+7. Submit.
+
+Implement:
+
+- Field validation.
+- Hindi and English instructions.
+- Image preview.
+- Image compression.
+- Metadata removal.
+- Offline drafts.
+- Retry.
+- Submission IDs.
+- Status history.
+
+The flow should be simple enough to complete in approximately two minutes.
+
+Ask users not to photograph faces or vehicle number plates.
+
+## MODULE 4 — ENVIRONMENTAL PRIORITY ENGINE
+
+Build deterministic server-side scoring.
+
+Maintain separate calculations for:
+
+- Environmental need.
+- Planting suitability.
+- Planting readiness.
+
+Do not mix them into one misleading metric.
+
+### India profile: Preserve original scoring
+
+Exposure:
+
+- Children, elderly, patients or vendors: 40.
+- Many passers-by: 28.
+- Few people: 12.
+
+Sun:
+
+- Most of the day: 30.
+- Half the day: 20.
+- A few hours: 8.
+
+Existing shade:
+
+- None: 30.
+- Some: 16.
+- Plenty: 4.
+
+Formula:
+
+Priority = Exposure + Sun + Existing-shade score.
+
+Maximum: 100.
+
+Classification:
+
+- High: 75–100.
+- Medium: 45–74.
+- Low: 0–44.
+
+Maintain this profile as an optional India configuration.
+
+For other countries, use versioned administrator-configurable scoring profiles.
+
+Store:
+
+- Inputs.
+- Calculation version.
+- Score breakdown.
+- Data completeness.
+- Confidence indication.
+- Calculation timestamp.
+
+Never compare scores created with different scoring profiles without explanation.
+
+Water availability must affect planting readiness, not the original priority score.
+
+AI must never alter official scores.
+
+## MODULE 5 — GLOBAL TREE DATABASE
+
+Build a searchable tree species database.
+
+Each species should contain:
+
+- Scientific name.
+- Common name.
+- Local names.
+- Country.
+- Region.
+- Native status.
+- Introduced status.
+- Invasive-risk classification.
+- Climate compatibility.
+- Soil preferences.
+- Water needs.
+- Mature height.
+- Canopy characteristics.
+- Root characteristics.
+- Growth rate.
+- Maintenance requirements.
+- Environmental considerations.
+- Source references.
+- Verification status.
+
+Store region-specific recommendations.
+
+Initial India catalogue:
+
+Small space:
+
+- Harsingar.
+- Kachnar.
+
+Medium space:
+
+- Amaltas.
+- Kachnar.
+- Maulsari.
+
+Large space:
+
+- Neem.
+- Arjun.
+- Jamun.
+
+Treat this as an initial catalogue, not universal planting advice.
+
+Display:
+
+"Confirm local suitability with a qualified nursery, forestry department or environmental expert."
+
+Never recommend invasive or unsuitable species.
+
+## MODULE 6 — TREE PASSPORT
+
+Create a flagship feature.
+
+Give every registered tree a unique digital identity.
+
+Tree Passport includes:
+
+- Tree ID.
+- Scientific and local species names.
+- Coordinates.
+- Planting date.
+- Approximate age, if known.
+- Height, if measured.
+- Health condition.
+- Project.
+- Caretaker, with privacy controls.
+- Maintenance records.
+- Growth observations.
+- Photographic history.
+
+Generate QR codes.
+
+Users may scan a code to see the public tree profile.
+
+Scanning a QR code must not grant edit permissions.
+
+Only authorized users can modify the corresponding record.
+
+## MODULE 7 — TREE CARE TRACKER
+
+Implement:
+
+- Caretaker assignments.
+- Watering logs.
+- Health logs.
+- Inspection dates.
+- Maintenance tasks.
+- Photo records.
+- Growth observations.
+- Care history.
+
+Health states:
+
+- Healthy.
+- Needs attention.
+- Critical.
+- Dead.
+- Unknown.
+
+Provide reminders using locally verified species requirements.
+
+Do not prescribe one universal watering schedule.
+
+## MODULE 8 — PLANTING AND COMMUNITY PROJECTS
+
+Allow communities and verified organizations to create projects.
+
+Project records:
+
+- Name.
+- Country.
+- Region.
+- Location.
+- Objectives.
+- Organizing entity.
+- Public/private visibility.
+- Target tree count.
+- Verified planting count.
+- Maintenance plan.
+- Project status.
+- Volunteers.
+- Activity history.
+
+Project status:
+
+- Draft.
+- Published.
+- Accepting volunteers.
+- In progress.
+- Completed.
+- Archived.
+
+Show actual project progress.
+
+## MODULE 9 — VOLUNTEER HUB
+
+Discover:
+
+- Tree planting events.
+- Maintenance activities.
+- Community workshops.
+- Tree monitoring.
+- Environmental education.
+- Community cleanup.
+
+Events should contain:
+
+- Title.
+- Location.
+- Date.
+- Time zone.
+- Organizer.
+- Available places.
+- Required activities.
+- Accessibility information.
+- Registration status.
+
+Support participation, cancellation and attendance records.
+
+## MODULE 10 — COMMUNITY
+
+Create a moderated community feed.
+
+Allow:
+
+- Project updates.
+- Tree progress.
+- Announcements.
+- Verified activities.
+- Environmental education.
+
+Features:
+
+- Comments.
+- Likes or support.
+- Sharing.
+- Following public projects.
+- Reporting inappropriate content.
+- Blocking abusive accounts.
+
+Include moderation, spam prevention and administrator review.
+
+Do not introduce private messaging in the first release.
+
+## MODULE 11 — CHHAON COPILOT
+
+Create an AI assistant powered by Gemini.
+
+Capabilities:
+
+1. Report-writing help.
+2. Local tree suggestions.
+3. Tree-care guidance.
+4. Environmental education.
+5. Request letters.
+6. Project summaries.
+7. Organization reports.
+8. Explanation of saved environmental information.
+
+Use contextual structured data from the backend.
+
+Show source references when available.
+
+Never invent:
+
+- Tree facts.
+- Local laws.
+- Official contacts.
+- Government schemes.
+- Environmental measurements.
+
+All critical operations must require user confirmation.
+
+Gemini must operate only through secure server-side APIs.
+
+Implement quotas and fallback responses.
+
+## MODULE 12 — ENVIRONMENTAL INSIGHTS
+
+Build analytics for:
+
+- Tree inventory.
+- Tree survival.
+- Planting activity.
+- Project progress.
+- Community participation.
+- Maintenance history.
+- Verified reporting.
+- Geographic coverage.
+
+Survival rate must be calculated using an explicitly defined monitored cohort.
+
+Unknown trees must not count as confirmed surviving trees.
+
+Do not estimate carbon capture, cooling impact or biodiversity improvements unless a defensible scientific method and suitable data are available.
+
+Show methodology and sources.
+
+## MODULE 13 — LEARNING CENTRE
+
+Include:
+
+- Urban forestry.
+- Tree care.
+- Local species.
+- Biodiversity.
+- Environmental awareness.
+- Responsible planting.
+- Community participation.
+
+Allow administrators to curate reliable sources.
+
+Support multilingual educational content.
+
+## MODULE 14 — ORGANIZATION AND MUNICIPAL PORTALS
+
+Organization portal:
+
+- Members.
+- Projects.
+- Volunteers.
+- Activities.
+- Tree inventory.
+- Reports.
+
+Municipal portal:
+
+- Review queue.
+- Verified records.
+- Planting projects.
+- Maintenance requests.
+- Local insights.
+- Authorized exports.
+
+Global admin:
+
+- Country settings.
+- Language configurations.
+- Platform analytics.
+- Security audit.
+- Abuse moderation.
+
+Implement strict organization boundaries.
+
+---
+
+# 9. GLOBAL LOCALIZATION ENGINE
+
+Support initial languages:
+
+- English.
+- Hindi.
+- Spanish.
+- French.
+- German.
+- Portuguese.
+- Arabic.
+- Bengali.
+- Japanese.
+
+Use centralized translation keys.
+
+Provide:
+
+- Language switching.
+- Localized dates.
+- Currency formatting.
+- Number formatting.
+- Time-zone awareness.
+- RTL support.
+- Localized notifications.
+- Localized environmental terminology.
+
+Avoid hardcoded text.
+
+Clearly distinguish verified human translations from AI-assisted translations.
+
+## Country profiles
+
+### India
+
+- Hindi and English.
+- Ward.
+- Nagar Nigam.
+- Nagar Palika.
+- Nagar Panchayat.
+- Gram Panchayat.
+- Village.
+- Monsoon planting guidance.
+- India-specific tree catalogue.
+- Metric units.
+
+### Other countries
+
+Support configurable:
+
+- Countries.
+- Regions.
+- States.
+- Cities.
+- Counties.
+- Boroughs.
+- Municipalities.
+- Local authorities.
+- Tree species.
+- Climate data.
+- Planting seasons.
+
+Do not assume all countries have the same government structure.
+
+## Measurement units
+
+Distance:
+
+- Metres.
+- Kilometres.
+- Feet.
+- Miles.
+
+Area:
+
+- Square metres.
+- Hectares.
+- Acres.
+
+Temperature:
+
+- Celsius.
+- Fahrenheit.
+
+Store normalized values and localize their display.
+
+---
+
+# 10. DATABASE ARCHITECTURE
+
+Use Cloud Firestore.
+
+Collections:
+
+```
+countries/
+regions/
+users/
+organizations/
+projects/
+events/
+reports/
+trees/
+species/
+saplings/
+tasks/
+notifications/
+savedItems/
+supports/
+challenges/
+scoringProfiles/
+localizations/
+auditLogs/
+```
+
+Create appropriate subcollections for:
+
+- Organization membership.
+- Project activity.
+- Tree history.
+- Sapling logs.
+- Comments.
+- Report status history.
+
+All relevant records must support:
+
+- Unique ID.
+- Created timestamp.
+- Updated timestamp.
+- Created-by identity.
+- Country code.
+- Region ID.
+- Visibility.
+- Verification state.
+- Organization context, when applicable.
+
+Use geohashes or another suitable geospatial indexing approach for geographic queries.
+
+Design an upgrade path to a specialized spatial database if scale requires it.
+
+## Data rules
+
+- Use server timestamps.
+- Validate all writes.
+- Enforce unique operations.
+- Avoid duplicate adoption.
+- Prevent support-count manipulation.
+- Maintain audit histories.
+- Prevent unauthorized record ownership changes.
+
+Use secure Firestore rules and default-deny permissions.
+
+The backend must remain the authority for privileged operations.
+
+---
+
+# 11. BACKEND API
+
+Create a versioned REST API.
+
+```
+/api/v1/auth
+/api/v1/countries
+/api/v1/regions
+/api/v1/users
+/api/v1/reports
+/api/v1/locations
+/api/v1/projects
+/api/v1/events
+/api/v1/trees
+/api/v1/species
+/api/v1/saplings
+/api/v1/organizations
+/api/v1/volunteers
+/api/v1/notifications
+/api/v1/analytics
+/api/v1/ai
+/api/v1/admin
+```
+
+Implement:
+
+- Firebase ID-token verification.
+- Server-side authorization.
+- Validation.
+- Pagination.
+- Filtering.
+- Rate limiting.
+- Consistent error responses.
+- Logging.
+- API versioning.
+
+Generate OpenAPI documentation.
+
+Use the API contract as the common integration reference for React, Kotlin and Swift clients.
+
+Do not allow the three platforms to implement different business rules.
+
+---
+
+# 12. NATIVE APPLICATION REQUIREMENTS
+
+The mobile applications must provide real native features beyond a website wrapper.
+
+## Android native features
+
+- Native Jetpack Compose navigation.
+- Native location permissions.
+- Camera and photo picker.
+- QR scanning.
+- Push notifications.
+- Local notifications.
+- Background upload queue.
+- Offline database.
+- Native sharing.
+- Deep links.
+- Secure credential storage.
+- Back-button handling.
+- Android accessibility.
+- Adaptive launcher icon.
+
+## iOS native features
+
+- SwiftUI navigation.
+- Location permissions.
+- Camera and photo picker.
+- QR scanning.
+- Push notifications.
+- Local notifications.
+- Offline records.
+- Native sharing.
+- Universal links.
+- Keychain storage.
+- iOS accessibility.
+- App icon and launch screen.
+
+Do not request permissions before explaining their purpose.
+
+Request location only when needed.
+
+Do not track users in the background.
+
+Create useful denial and permission-recovery experiences.
+
+## Platform feature consistency
+
+All three platforms must support:
+
+- Sign-in.
+- Reports.
+- Maps.
+- Projects.
+- Trees.
+- Tree passports.
+- Care logs.
+- Notifications.
+- User settings.
+- Account deletion.
+
+Native interactions may differ, but underlying functionality and data rules must remain consistent.
+
+---
+
+# 13. OFFLINE AND SYNCHRONIZATION
+
+Build proper offline support.
+
+Support:
+
+- Offline drafts.
+- Cached public reference data.
+- Pending actions.
+- Retry queue.
+- Conflict detection.
+- Synchronization status.
+- Duplicate prevention.
+- Safe attachment uploads.
+
+Use a persistent local database appropriate to each platform.
+
+Web:
+
+- IndexedDB.
+
+Android:
+
+- Room.
+
+iOS:
+
+- SwiftData or Core Data.
+
+A pending offline report must never be shown as successfully published.
+
+Do not silently overwrite newer server data.
+
+Provide understandable conflict-resolution states.
+
+---
+
+# 14. NOTIFICATIONS
+
+Implement:
+
+- In-app notifications.
+- Android push.
+- iOS push.
+- Web notifications where supported.
+- Local reminders.
+- Email notifications where appropriate.
+
+Events:
+
+- Report received.
+- Report verified.
+- Project updated.
+- Volunteer registration.
+- Tree adopted.
+- Watering reminder.
+- Tree health update.
+- Maintenance task.
+- Event reminder.
+
+Respect user preferences, notification permissions and local time zones.
+
+---
+
+# 15. SECURITY AND PRIVACY
+
+Implement privacy-by-design.
+
+Protect:
+
+- Personal identity.
+- Email addresses.
+- Private photos.
+- Coordinates where sensitive.
+- Organization information.
+- Authentication tokens.
+
+Do not collect:
+
+- Aadhaar numbers.
+- Unnecessary home addresses.
+- Unnecessary phone numbers.
+
+Use:
+
+- Firebase Authentication.
+- Verified backend tokens.
+- Secure storage.
+- Role-based authorization.
+- Data minimization.
+- Encryption in transit.
+- Secret management.
+- Audit trails.
+- Rate limiting.
+- Abuse prevention.
+
+Provide:
+
+- Privacy policy page.
+- Terms of service.
+- Account deletion.
+- Data export.
+- Consent management.
+- Data correction requests.
+- Data retention controls.
+- External account deletion request page.
+
+Implement account deletion in the app and a publicly accessible web resource.
+
+Design configurable compliance workflows for applicable privacy rules, including GDPR, UK GDPR and India's applicable data protection framework.
+
+Do not claim legal certification without actual legal review.
+
+---
+
+# 16. GITHUB AND SOFTWARE DEVELOPMENT WORKFLOW
+
+GitHub must become the canonical source-code repository.
+
+## Repository management
+
+Connect the project using Google AI Studio's GitHub integration where supported.
+
+Maintain two-way synchronization.
+
+Requirements:
+
+- Meaningful commits.
+- Clear branch names.
+- README.
+- Architecture documentation.
+- Environment setup.
+- Contribution guide.
+- Security guide.
+- Release notes.
+
+Suggested branches:
+
+```
+main
+develop
+feature/web-dashboard
+feature/android-app
+feature/ios-app
+feature/tree-passport
+feature/community
+```
+
+Keep `main` stable.
+
+Do not commit:
+
+- `.env` secrets.
+- API keys.
+- Firebase service-account private keys.
+- Android signing keys.
+- iOS signing credentials.
+- Private user data.
+- Production database exports.
+
+Add appropriate `.gitignore` rules.
+
+Provide `.env.example` containing placeholders only.
+
+## GitHub Actions
+
+Create CI pipelines for:
+
+- Web linting.
+- Web type checking.
+- Web tests.
+- Backend tests.
+- Backend build.
+- Android unit tests.
+- Android build checks.
+- iOS build checks on macOS runners.
+- Dependency checks.
+- Security scanning.
+
+Run tests before merging.
+
+Use protected branches where possible.
+
+## Releases
+
+Use semantic versioning:
+
+- 0.1.0 — Internal prototype.
+- 0.5.0 — Feature-complete beta.
+- 1.0.0 — Initial public release.
+
+Use Git tags and meaningful release notes.
+
+Do not publish development credentials or signing files in release artifacts.
+
+---
+
+# 17. TESTING AND QUALITY ASSURANCE
+
+Write real tests.
+
+## Web testing
+
+- Navigation.
+- Forms.
+- Validation.
+- Maps.
+- Language selection.
+- Dark mode.
+- Offline drafts.
+- Accessibility.
+
+## Backend testing
+
+- Authentication.
+- Permissions.
+- Scoring.
+- Report creation.
+- Database updates.
+- Project workflows.
+- Tree adoption.
+- Care logs.
+- AI fallback.
+
+## Android testing
+
+- Compose UI tests.
+- Navigation tests.
+- Location permission flows.
+- Camera and QR workflows.
+- Offline synchronization.
+- Accessibility.
+- API integration.
+
+## iOS testing
+
+- SwiftUI UI tests.
+- Authentication.
+- Navigation.
+- Permission flows.
+- QR scanning.
+- Offline synchronization.
+- Accessibility.
+- API integration.
+
+## Cross-platform tests
+
+Create test scenarios where the same operation is completed on one platform and verified on another.
+
+Examples:
+
+- Create report on Android, open on web.
+- Add tree log on iOS, see it on Android.
+- Update project on web, receive notification on mobile.
+
+## Security tests
+
+- Residents cannot modify another user's data.
+- Users cannot grant themselves elevated roles.
+- Organizations cannot access unrelated private data.
+- Scores cannot be manipulated by the client.
+- Hidden data cannot be accessed through APIs.
+- Images cannot bypass validation.
+
+Do not mark a release-ready feature complete until tests have passed.
+
+---
+
+# 18. DEPLOYMENT ARCHITECTURE
+
+Prepare three environments:
+
+Development.\
+Staging.\
+Production.
+
+## Web and backend
+
+Deploy using Cloud Run.
+
+Configure:
+
+- Environment variables.
+- Secrets.
+- Database connections.
+- CORS.
+- Domain.
+- HTTPS.
+- Logging.
+- Monitoring.
+- Health checks.
+
+## Firebase
+
+Configure:
+
+- Authentication.
+- Firestore.
+- Storage.
+- Security rules.
+- Indexes.
+- App Check where supported.
+- Backup and recovery.
+
+Use staging and production configurations separately.
+
+Do not expose development database credentials to production clients.
+
+## Domain and website
+
+Prepare a domain-ready deployment.
+
+Recommended public pages:
+
+- Homepage.
+- About.
+- Features.
+- Explore.
+- Learning Centre.
+- Contact.
+- Privacy Policy.
+- Terms.
+- Account deletion.
+- Support.
+
+Do not invent a domain name or claim domain availability.
+
+---
+
+# 19. GOOGLE PLAY STORE RELEASE PREPARATION
+
+Prepare a full Android publishing package.
+
+## Android technical requirements
+
+- Valid Kotlin project.
+- Valid Gradle configuration.
+- Correct application ID.
+- App name and version.
+- Adaptive icons.
+- Splash screen.
+- Release build.
+- Signed Android App Bundle.
+- Secure signing configuration.
+- Permission declarations.
+- Network security.
+- Crash handling.
+- Production API connection.
+
+Use a target SDK that meets the current Play Console requirement at submission time.
+
+As of 31 August 2026, the published requirement for new ordinary Android apps and updates is Android 16 (API 36) or higher. Recheck the official requirement before every release.
+
+## Store listing assets
+
+Generate:
+
+- App icon.
+- Feature graphic.
+- Phone screenshots.
+- Tablet screenshots.
+- Short description.
+- Full description.
+- Category recommendation.
+- Contact email field placeholder.
+- Privacy policy URL placeholder.
+- Support website.
+- Release notes.
+
+Do not claim Google Play approval before approval is actually granted.
+
+## Play Console checklist
+
+Prepare the documentation for:
+
+- App content.
+- Data Safety form.
+- Content rating.
+- Target audience.
+- Ads declaration.
+- App access.
+- Permission declarations.
+- Privacy policy.
+- Account deletion URL.
+- Testing tracks.
+- Release notes.
+
+For accounts subject to Google's new personal-account testing rule, prepare for the required closed test: at least 12 continuously opted-in testers for 14 days before applying for production access.
+
+---
+
+# 20. APPLE APP STORE RELEASE PREPARATION
+
+Prepare a genuine iOS application.
+
+Do not submit a bare website inside a WebView.
+
+The iOS experience must provide meaningful native functionality.
+
+## Technical requirements
+
+- Valid SwiftUI Xcode project.
+- Bundle identifier.
+- App icon.
+- Launch screen.
+- Version and build number.
+- Production API.
+- Authentication.
+- Push notification configuration.
+- Camera and location permission descriptions.
+- Deep links.
+- Privacy manifests and SDK requirements where applicable.
+- Archive and signing configuration.
+
+Use the current Apple submission SDK and Xcode requirements at the time of submission.
+
+## Store assets
+
+Prepare:
+
+- App icon.
+- iPhone screenshots.
+- iPad screenshots where supported.
+- App name.
+- Subtitle.
+- Promotional text.
+- Full description.
+- Keywords.
+- Support URL.
+- Privacy policy URL.
+- Marketing URL, if available.
+
+## App Store Connect checklist
+
+Prepare:
+
+- App information.
+- Privacy details.
+- Age rating.
+- Export compliance information.
+- Review notes.
+- Demo account details, if required.
+- Support information.
+- Screenshots.
+- Release configuration.
+
+If Google Sign-In is offered as a primary account login on iOS, implement an appropriate equivalent privacy-preserving login option, such as Sign in with Apple, where Apple's rules require it.
+
+Keep all review credentials in the appropriate secure review configuration. Never expose real administrator credentials.
+
+Do not claim App Store approval before it is granted.
+
+---
+
+# 21. LEGAL AND TRUST DOCUMENTATION
+
+Create initial drafts for:
+
+1. Privacy Policy.
+2. Terms of Service.
+3. Community Guidelines.
+4. Tree Planting Safety Guidelines.
+5. Environmental Data Methodology.
+6. Cookie Policy where applicable.
+7. Account Deletion Policy.
+8. Volunteer Participation Guidelines.
+9. Organization Terms.
+
+Mark legal drafts as requiring review by a qualified legal professional.
+
+Include a transparent distinction between:
+
+- Verified data.
+- User-submitted data.
+- AI-generated suggestions.
+- Estimated information.
+- External datasets.
+
+Never present unsupported environmental impact claims as scientific measurements.
+
+---
+
+# 22. APP STORE AND PLAY STORE QUALITY
+
+Before submission:
+
+- Remove placeholder content.
+- Remove fake analytics.
+- Verify every navigation item.
+- Verify sign-in and sign-out.
+- Verify account deletion.
+- Verify privacy links.
+- Test on physical devices.
+- Test account workflows.
+- Test offline behaviour.
+- Test camera and location permissions.
+- Test all major functionality.
+- Check crashes.
+- Check slow-network behaviour.
+- Prepare reviewer instructions.
+- Ensure backend availability during review.
+
+App Store submissions must be more than repackaged websites.
+
+All screenshots must represent the real product.
+
+No fake reviews, ratings or testimonials.
+
+---
+
+# 23. FINAL PRODUCT DEVELOPMENT PHASES
+
+Do not generate every component in one uncontrolled operation.
+
+Build in the following sequence.
+
+### PHASE 0 — Project foundation
+
+Create:
+
+- Product architecture.
+- Repository structure.
+- Design tokens.
+- Common API contracts.
+- Environment configuration.
+- Development documentation.
+
+### PHASE 1 — Premium web UI
+
+Build:
+
+- Landing page.
+- Dashboard.
+- Navigation.
+- Onboarding.
+- Explore map interface.
+- Reports.
+- Tree catalogue.
+- Project discovery.
+- Responsive layouts.
+- Light and dark themes.
+
+Use clearly labelled sample data only.
+
+### PHASE 2 — Web backend
+
+Build:
+
+- Firebase authentication.
+- Firestore.
+- REST API.
+- Database rules.
+- Reporting.
+- Scoring.
+- Tree records.
+- Project management.
+
+Connect actual persistent storage.
+
+### PHASE 3 — Android native
+
+Build:
+
+- Kotlin project.
+- Jetpack Compose interface.
+- Authentication.
+- Maps.
+- Reports.
+- Tree passport.
+- Camera.
+- QR scanning.
+- Offline support.
+- Notifications.
+
+### PHASE 4 — iOS native
+
+Build:
+
+- SwiftUI project.
+- Authentication.
+- Maps.
+- Reports.
+- Tree passport.
+- Camera.
+- QR scanning.
+- Offline support.
+- Notifications.
+
+Verify using Xcode.
+
+### PHASE 5 — Advanced product
+
+Build:
+
+- Projects.
+- Organizations.
+- Volunteer hub.
+- Community.
+- Tree maintenance.
+- Environmental analytics.
+- Notifications.
+
+### PHASE 6 — AI
+
+Build:
+
+- Gemini integration.
+- Chhaon Copilot.
+- Tree recommendations.
+- Report assistant.
+- Letter generator.
+- AI fallbacks.
+
+### PHASE 7 — GitHub and infrastructure
+
+Build:
+
+- CI.
+- Automated tests.
+- Staging.
+- Production configuration.
+- Cloud Run deployment.
+- Logging.
+- Backups.
+
+### PHASE 8 — Publishing preparation
+
+Generate:
+
+- Android release package.
+- iOS archive configuration.
+- App icons.
+- Screenshots.
+- Store descriptions.
+- Privacy documentation.
+- Testing reports.
+- Release instructions.
+
+### PHASE 9 — Final audit
+
+Run:
+
+- Functional tests.
+- Security tests.
+- Accessibility checks.
+- Cross-platform consistency checks.
+- Release checks.
+
+Fix all critical failures.
+
+---
+
+# 24. DEVELOPMENT RULES
+
+1. Build genuine functionality.
+2. Preserve existing working code.
+3. Use maintainable architecture.
+4. Separate business logic from UI.
+5. Use typed API contracts.
+6. Keep localization centralized.
+7. Use verified environmental data.
+8. Keep AI away from official scoring.
+9. Never expose API secrets.
+10. Never trust frontend permissions.
+11. Never generate fake environmental impact.
+12. Never create dead buttons.
+13. Never silently discard user data.
+14. Never commit sensitive keys.
+15. Never claim successful deployment without verification.
+16. Never claim that stores approved the application without actual approval.
+17. Never create a fake native app by simply labelling a website as Android or iOS.
+18. Preserve user privacy.
+19. Test every important operation.
+20. Explain all incomplete integrations honestly.
+
+After every phase, provide:
+
+- Features implemented.
+- Files created.
+- Architecture changes.
+- Tests executed.
+- Tests passed.
+- Known issues.
+- Required credentials.
+- Manual configuration.
+- Next phase proposal.
+
+Do not advance without approval.
+
+---
+
+# 25. FINAL DEFINITION OF DONE
+
+Chhaon Global is ready for public launch only when all of the following are true.
+
+## Web
+
+- Complete responsive website.
+- Persistent database.
+- Authentication.
+- Real reporting.
+- Real map data.
+- Tree passports.
+- Projects.
+- Community.
+- Analytics.
+- Admin functions.
+- PWA support.
+
+## Android
+
+- Native Kotlin application.
+- Real backend integration.
+- Authentication.
+- Reports.
+- Maps.
+- QR scanning.
+- Tree care.
+- Offline support.
+- Push notifications.
+- Release AAB generated and tested.
+
+## iOS
+
+- Native SwiftUI application.
+- Real backend integration.
+- Authentication.
+- Maps.
+- Reports.
+- QR scanning.
+- Tree care.
+- Offline support.
+- Push notifications.
+- Xcode archive built and tested.
+
+## Backend
+
+- Production database.
+- Secure authentication.
+- Authorization.
+- API documentation.
+- Logging.
+- Rate limits.
+- Backup strategy.
+
+## GitHub
+
+- Organized repository.
+- Clean project history.
+- README.
+- Documentation.
+- CI workflows.
+- No committed secrets.
+
+## Publishing
+
+- Play Store checklist complete.
+- App Store checklist complete.
+- Privacy documents prepared.
+- Screenshots prepared.
+- Store metadata prepared.
+- Release builds verified.
+- Manual account and submission requirements documented.
+
+A feature must not be called complete merely because a screen exists.
+
+A platform must not be called ready because its project folder exists.
+
+Only tested functionality counts as implemented functionality.
+
+---
+
+# 26. YOUR FIRST ACTION
+
+Start by inspecting the Google AI Studio environment.
+
+Determine:
+
+- Available Build target.
+- Supported frameworks.
+- Firebase integration availability.
+- GitHub connection availability.
+- Available runtime.
+- Required external credentials.
+- Platform-specific limitations.
+
+Then:
+
+1. Establish the repository architecture.
+2. Create the design system.
+3. Create the frontend foundation.
+4. Create the backend contracts.
+5. Build Phase 1.
+6. Test the working interface.
+7. Connect and synchronize GitHub.
+8. Report the results.
+
+Do not rush into generating all platforms simultaneously.
+
+Preserve the same backend contracts throughout development.
+
+The final deliverable must include the actual source code and complete documentation.
+
+**FINAL PRODUCT VISION**
+
+Chhaon Global should become a reliable international environmental platform that enables individuals, communities, organizations and local authorities to discover opportunities, improve their surroundings, care for trees and build greener places together.
+
+Build it with the quality, engineering discipline and design standards expected from a professional technology company.
+
+## **How to actually build and publish it**
+
+This is the recommended execution order.
+
+## **The complete release journey**
+
+1. **Google AI Studio — Build the web platform**
+
+   React · TypeScript · Node.js · Firebase
+
+   Build and test the core application and backend.
+
+   [Open Google AI Studio](https://aistudio.google.com/?utm_source=chatgpt.com)
+2. **GitHub — Save the source code**
+
+   Source control · Backups · CI/CD
+
+   Create the repository and keep the tested source synchronized.
+
+   [Open GitHub](https://github.com/?utm_source=chatgpt.com)
+3. **Google AI Studio — Build Android**
+
+   Kotlin · Jetpack Compose
+
+   Create the genuine native Android application and connect it to the backend.
+4. **Xcode — Build iOS**
+
+   Swift · SwiftUI · Xcode
+
+   Build, test and sign the iPhone and iPad application on macOS.
+
+   [Apple Xcode](https://developer.apple.com/xcode/?utm_source=chatgpt.com)
+5. **Cloud Run — Deploy the backend and website**
+
+   Hosting · APIs · Production database integration
+
+   Configure staging, production, domain and monitoring.
+
+   [Google Cloud Run](https://console.cloud.google.com/run?utm_source=chatgpt.com)
+6. **Google Play Console — Android release**
+
+   AAB · Testing · Store listing
+
+   Run testing and submit the release.
+
+   [Play Console](https://play.google.com/console/?utm_source=chatgpt.com)
+7. **App Store Connect — iOS release**
+
+   Xcode archive · TestFlight · Review
+
+   Submit the completed native iOS application.
+
+   [App Store Connect](https://appstoreconnect.apple.com/?utm_source=chatgpt.com)
+
+## **Important publishing requirements**
+
+There are a few things the master prompt cannot automatically take care of.
+
+| Requirement       | What is needed                                         |
+| ----------------- | ------------------------------------------------------ |
+| GitHub            | Repository and account                                 |
+| Firebase          | Project and service configuration                      |
+| Gemini            | API configuration and usage limits                     |
+| Google Play       | Developer account and release testing                  |
+| Apple App Store   | Apple Developer membership and Xcode                   |
+| Production domain | Registered domain and configuration                    |
+| Store privacy     | Published privacy policy and accurate data disclosures |
+
+A few current requirements matter:
+
+- Google Play requires developer account holders to be at least 18. Registration currently has a one-time US$25 fee.&#x20;
+
+  [image](https://www.google.com/s2/favicons?domain=https://support.google.com\&sz=32)
+
+  Play Console Help
+
+- Apple Developer Program enrollment requires the legal age of majority in the relevant region. Its membership is currently US$99 per year.&#x20;
+
+  [image](https://www.google.com/s2/favicons?domain=https://developer.apple.com\&sz=32)
+
+  Apple Developer+1
+
+- For new Google Play personal developer accounts created after November 13, 2023, the closed-testing requirement includes 12 opted-in testers for 14 continuous days before applying for production access.&#x20;
+
+  [image](https://www.google.com/s2/favicons?domain=https://support.google.com\&sz=32)
+
+  Play Console Help
+
+- Google Play's current ordinary app submission requirement is Android API 36 or higher, effective August 31, 2026.&#x20;
+
+  [image](https://www.google.com/s2/favicons?domain=https://developer.android.com\&sz=32)
+
+  Android Developers
+
+- Apple requires a privacy policy URL and accurate app privacy information.&#x20;
+
+  [image](https://www.google.com/s2/favicons?domain=https://developer.apple.com\&sz=32)
+
+  Apple Developer+1
+
+- Google Play requires an in-app account deletion option and an external account deletion resource for apps that enable account creation.&#x20;
+
+  [image](https://www.google.com/s2/favicons?domain=https://support.google.com\&sz=32)
+
+  Play Console Help+1
+
+
+
+Since you're under 18, a parent/guardian or legitimate organization will need to be the legally eligible developer account holder and handle the store agreements and submissions. You can still create the code, maintain the GitHub project and participate in development. Don't misrepresent your age or account ownership.
+
+## **My recommended launch strategy**
+
+## **Chhaon Global — Launch roadmap**
+
+**First release**
+
+V1.0
+
+Build the core platform in India first, with global architecture from day one.
+
+**V1.0 — Public launch**
+
+Web application, Android app, reports, maps, tree passports, community projects and basic monitoring.
+
+**V1.5 — Community expansion**
+
+Organizations, volunteers, events, advanced care logs and more languages.
+
+**V2.0 — Global expansion**
+
+More country profiles, regional environmental data, advanced GIS, analytics and Chhaon Copilot.
+
+Success principle
+
+Build one reliable platform before adding dozens of unfinished features.
+
+**One final recommendation:** Start with Google AI Studio's **web target** using the entire master prompt. Finish the backend and website, connect GitHub, and then build the native Android target. Treat iOS as a separate Xcode project with the same API contracts. That approach gives Chhaon the best chance of becoming a real product rather than three impressive-looking but disconnected prototypes.

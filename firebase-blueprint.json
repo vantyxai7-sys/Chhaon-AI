@@ -1,0 +1,192 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile and preferences scoped to the authenticated owner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Display name shown in profile." },
+        "countryCode": { "type": "string", "description": "ISO country code such as IN, US, GB." },
+        "city": { "type": "string", "description": "Selected city or locality." },
+        "languageCode": { "type": "string", "enum": ["en", "hi"], "description": "UI language preference." },
+        "themeMode": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"], "description": "Preferred theme mode." },
+        "unitSystem": { "type": "string", "enum": ["METRIC", "IMPERIAL"], "description": "Display unit system." },
+        "interests": { "type": "array", "description": "Selected environmental interests (max 8)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "countryCode", "city", "languageCode", "themeMode", "unitSystem", "createdAt", "updatedAt"]
+    },
+    "ShadeReport": {
+      "title": "ShadeReport",
+      "description": "Environmental shade-gap or tree-care report with deterministic priority scoring.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["SHADE_GAP", "HEAT_EXPOSED", "MISSING_TREE", "DAMAGED_TREE", "PLANTING_SITE", "WATERING_ISSUE", "MAINTENANCE"] },
+        "locationName": { "type": "string" },
+        "city": { "type": "string" },
+        "countryCode": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "exposureLevel": { "type": "string", "enum": ["VULNERABLE_HIGH", "MANY_PASSERSBY", "FEW_PEOPLE"] },
+        "sunLevel": { "type": "string", "enum": ["MOST_DAY", "HALF_DAY", "FEW_HOURS"] },
+        "shadeLevel": { "type": "string", "enum": ["NONE", "SOME", "PLENTY"] },
+        "priorityScore": { "type": "integer" },
+        "priorityBand": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] },
+        "scoringVersion": { "type": "string" },
+        "waterAvailable": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["SUBMITTED", "UNDER_REVIEW", "VERIFIED", "RESOLVED"] },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "reporterName", "title", "description", "category", "locationName", "city", "countryCode", "latitude", "longitude", "exposureLevel", "sunLevel", "shadeLevel", "priorityScore", "priorityBand", "scoringVersion", "waterAvailable", "status", "visibility", "createdAt", "updatedAt"]
+    },
+    "TreePassport": {
+      "title": "TreePassport",
+      "description": "Digital identity record for a registered tree or sapling.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "treeCode": { "type": "string" },
+        "speciesId": { "type": "string" },
+        "commonName": { "type": "string" },
+        "scientificName": { "type": "string" },
+        "locationName": { "type": "string" },
+        "city": { "type": "string" },
+        "countryCode": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "plantedDate": { "type": "string" },
+        "heightMeters": { "type": "number" },
+        "canopyWidthMeters": { "type": "number" },
+        "healthState": { "type": "string", "enum": ["HEALTHY", "NEEDS_ATTENTION", "CRITICAL", "DEAD", "UNKNOWN"] },
+        "notes": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "careLogCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "treeCode", "speciesId", "commonName", "scientificName", "locationName", "city", "countryCode", "latitude", "longitude", "plantedDate", "heightMeters", "canopyWidthMeters", "healthState", "notes", "visibility", "careLogCount", "createdAt", "updatedAt"]
+    },
+    "CareLog": {
+      "title": "CareLog",
+      "description": "Maintenance or growth observation log entry under a TreePassport.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "treeId": { "type": "string" },
+        "actionType": { "type": "string", "enum": ["WATERED", "INSPECTED", "PRUNED", "MULCHED", "FERTILIZED", "MEASURED"] },
+        "healthState": { "type": "string", "enum": ["HEALTHY", "NEEDS_ATTENTION", "CRITICAL", "DEAD", "UNKNOWN"] },
+        "note": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "treeId", "actionType", "healthState", "note", "visibility", "createdAt"]
+    },
+    "CommunityProject": {
+      "title": "CommunityProject",
+      "description": "Community or organization tree-planting initiative.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "organizingEntity": { "type": "string" },
+        "city": { "type": "string" },
+        "countryCode": { "type": "string" },
+        "description": { "type": "string" },
+        "maintenancePlan": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "targetTreeCount": { "type": "integer" },
+        "verifiedPlantedCount": { "type": "integer" },
+        "eventDateLabel": { "type": "string" },
+        "status": { "type": "string", "enum": ["DRAFT", "PUBLISHED", "ACCEPTING_VOLUNTEERS", "IN_PROGRESS", "COMPLETED", "ARCHIVED"] },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "organizingEntity", "city", "countryCode", "description", "maintenancePlan", "latitude", "longitude", "targetTreeCount", "verifiedPlantedCount", "eventDateLabel", "status", "visibility", "createdAt", "updatedAt"]
+    },
+    "ProjectMembership": {
+      "title": "ProjectMembership",
+      "description": "Authenticated user's RSVP or volunteer participation in a project.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "projectName": { "type": "string" },
+        "role": { "type": "string", "enum": ["VOLUNTEER", "CARETAKER"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "projectId", "projectName", "role", "createdAt"]
+    },
+    "SavedItem": {
+      "title": "SavedItem",
+      "description": "User-bookmarked species, report, tree, or project.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["REPORT", "TREE", "PROJECT", "SPECIES"] },
+        "itemId": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemType", "itemId", "title", "subtitle", "createdAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Personal activity notification stored under the user account.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "category": { "type": "string", "enum": ["REPORT", "TREE", "PROJECT", "SYSTEM"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "category", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private user profile and preferences."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "ShadeReport" },
+      "description": "Shade-gap and environmental reports."
+    },
+    "/trees/{treeId}": {
+      "schema": { "$ref": "TreePassport" },
+      "description": "Registered tree passports."
+    },
+    "/trees/{treeId}/careLogs/{logId}": {
+      "schema": { "$ref": "CareLog" },
+      "description": "Tree care and health observation logs."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "CommunityProject" },
+      "description": "Community tree-planting projects."
+    },
+    "/users/{userId}/projectMemberships/{projectId}": {
+      "schema": { "$ref": "ProjectMembership" },
+      "description": "Per-user project volunteer registrations."
+    },
+    "/users/{userId}/savedItems/{savedId}": {
+      "schema": { "$ref": "SavedItem" },
+      "description": "Per-user saved items."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "AppNotification" },
+      "description": "Per-user activity notifications."
+    }
+  }
+}

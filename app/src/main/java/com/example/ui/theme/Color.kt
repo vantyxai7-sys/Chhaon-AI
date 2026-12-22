@@ -1,0 +1,36 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Chhaon Global Brand Tokens
+val Forest = Color(0xFF174B3A)
+val DeepForest = Color(0xFF10392D)
+val Leaf = Color(0xFF39875A)
+val FreshGreen = Color(0xFF81B88B)
+val SoftLime = Color(0xFFD8EBC8)
+val WarmBackground = Color(0xFFF7F8F4)
+val PureSurface = Color(0xFFFFFFFF)
+val SurfaceMuted = Color(0xFFF0F3EE)
+val PrimaryText = Color(0xFF19261F)
+val SecondaryText = Color(0xFF617068)
+val SubtleBorder = Color(0xFFE0E7DF)
+val Earth = Color(0xFFB8754D)
+val WarmOrange = Color(0xFFE99458)
+val StatusSuccess = Color(0xFF2E7D4F)
+val StatusWarning = Color(0xFFC48625)
+val StatusError = Color(0xFFC75C53)
+
+// Dark Botanical Palette (intentional, calm, high-contrast — not inverted)
+val DarkBackground = Color(0xFF0E1713)
+val DarkSurface = Color(0xFF15221C)
+val DarkSurfaceContainer = Color(0xFF1B2B24)
+val DarkSurfaceHigh = Color(0xFF22362D)
+val DarkTextPrimary = Color(0xFFEAF1EB)
+val DarkTextSecondary = Color(0xFFA0B3A7)
+val DarkBorder = Color(0xFF2B4136)
+val DarkPrimary = Color(0xFF87C995)
+val DarkOnPrimary = Color(0xFF0C2A1F)
+val DarkPrimaryContainer = Color(0xFF1E4F3C)
+val DarkOnPrimaryContainer = Color(0xFFD8EBC8)
+val DarkSecondary = Color(0xFFAED39E)
+val DarkTertiary = Color(0xFFE9A673)

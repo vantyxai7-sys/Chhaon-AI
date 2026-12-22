@@ -1,0 +1,358 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net — default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Shared Helper Primitives ----
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidLat(lat) {
+      return lat is number && lat >= -90.0 && lat <= 90.0;
+    }
+
+    function isValidLng(lng) {
+      return lng is number && lng >= -180.0 && lng <= 180.0;
+    }
+
+    function isValidVisibility(vis) {
+      return vis in ['PUBLIC', 'PRIVATE'];
+    }
+
+    // ---- Validation Blueprints ----
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             data.countryCode is string && data.countryCode.size() >= 2 && data.countryCode.size() <= 4 &&
+             data.city is string && data.city.size() >= 1 && data.city.size() <= 80 &&
+             data.languageCode in ['en', 'hi'] &&
+             data.themeMode in ['SYSTEM', 'LIGHT', 'DARK'] &&
+             data.unitSystem in ['METRIC', 'IMPERIAL'] &&
+             (!('interests' in data) || (data.interests is list && data.interests.size() <= 8 && (data.interests.size() == 0 || data.interests[0] is string)));
+    }
+
+    function isValidReport(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.reporterName is string && data.reporterName.size() >= 1 && data.reporterName.size() <= 80 &&
+             data.title is string && data.title.size() >= 3 && data.title.size() <= 120 &&
+             data.description is string && data.description.size() >= 5 && data.description.size() <= 1000 &&
+             data.category in ['SHADE_GAP', 'HEAT_EXPOSED', 'MISSING_TREE', 'DAMAGED_TREE', 'PLANTING_SITE', 'WATERING_ISSUE', 'MAINTENANCE'] &&
+             data.locationName is string && data.locationName.size() >= 2 && data.locationName.size() <= 120 &&
+             data.city is string && data.city.size() >= 1 && data.city.size() <= 80 &&
+             data.countryCode is string && data.countryCode.size() >= 2 && data.countryCode.size() <= 4 &&
+             isValidLat(data.latitude) &&
+             isValidLng(data.longitude) &&
+             data.exposureLevel in ['VULNERABLE_HIGH', 'MANY_PASSERSBY', 'FEW_PEOPLE'] &&
+             data.sunLevel in ['MOST_DAY', 'HALF_DAY', 'FEW_HOURS'] &&
+             data.shadeLevel in ['NONE', 'SOME', 'PLENTY'] &&
+             data.priorityScore is int && data.priorityScore >= 0 && data.priorityScore <= 100 &&
+             data.priorityBand in ['HIGH', 'MEDIUM', 'LOW'] &&
+             data.scoringVersion is string && data.scoringVersion.size() >= 2 && data.scoringVersion.size() <= 24 &&
+             data.waterAvailable is bool &&
+             data.status in ['SUBMITTED', 'UNDER_REVIEW', 'VERIFIED', 'RESOLVED'] &&
+             isValidVisibility(data.visibility);
+    }
+
+    function isValidTree(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.treeCode is string && data.treeCode.size() >= 4 && data.treeCode.size() <= 40 &&
+             data.speciesId is string && data.speciesId.size() >= 1 && data.speciesId.size() <= 60 &&
+             data.commonName is string && data.commonName.size() >= 2 && data.commonName.size() <= 80 &&
+             data.scientificName is string && data.scientificName.size() >= 2 && data.scientificName.size() <= 120 &&
+             data.locationName is string && data.locationName.size() >= 2 && data.locationName.size() <= 120 &&
+             data.city is string && data.city.size() >= 1 && data.city.size() <= 80 &&
+             data.countryCode is string && data.countryCode.size() >= 2 && data.countryCode.size() <= 4 &&
+             isValidLat(data.latitude) &&
+             isValidLng(data.longitude) &&
+             data.plantedDate is string && data.plantedDate.size() >= 4 && data.plantedDate.size() <= 30 &&
+             data.heightMeters is number && data.heightMeters >= 0.0 && data.heightMeters <= 120.0 &&
+             data.canopyWidthMeters is number && data.canopyWidthMeters >= 0.0 && data.canopyWidthMeters <= 80.0 &&
+             data.healthState in ['HEALTHY', 'NEEDS_ATTENTION', 'CRITICAL', 'DEAD', 'UNKNOWN'] &&
+             data.notes is string && data.notes.size() <= 600 &&
+             isValidVisibility(data.visibility) &&
+             data.careLogCount is int && data.careLogCount >= 0 && data.careLogCount <= 100000;
+    }
+
+    function isValidCareLog(data) {
+      return data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 &&
+             data.treeId is string && data.treeId.size() >= 1 && data.treeId.size() <= 128 &&
+             data.actionType in ['WATERED', 'INSPECTED', 'PRUNED', 'MULCHED', 'FERTILIZED', 'MEASURED'] &&
+             data.healthState in ['HEALTHY', 'NEEDS_ATTENTION', 'CRITICAL', 'DEAD', 'UNKNOWN'] &&
+             data.note is string && data.note.size() <= 400 &&
+             isValidVisibility(data.visibility);
+    }
+
+    function isValidProject(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.name is string && data.name.size() >= 3 && data.name.size() <= 120 &&
+             data.organizingEntity is string && data.organizingEntity.size() >= 2 && data.organizingEntity.size() <= 100 &&
+             data.city is string && data.city.size() >= 1 && data.city.size() <= 80 &&
+             data.countryCode is string && data.countryCode.size() >= 2 && data.countryCode.size() <= 4 &&
+             data.description is string && data.description.size() >= 5 && data.description.size() <= 1000 &&
+             data.maintenancePlan is string && data.maintenancePlan.size() <= 600 &&
+             isValidLat(data.latitude) &&
+             isValidLng(data.longitude) &&
+             data.targetTreeCount is int && data.targetTreeCount >= 1 && data.targetTreeCount <= 1000000 &&
+             data.verifiedPlantedCount is int && data.verifiedPlantedCount >= 0 && data.verifiedPlantedCount <= data.targetTreeCount &&
+             data.eventDateLabel is string && data.eventDateLabel.size() >= 2 && data.eventDateLabel.size() <= 60 &&
+             data.status in ['DRAFT', 'PUBLISHED', 'ACCEPTING_VOLUNTEERS', 'IN_PROGRESS', 'COMPLETED', 'ARCHIVED'] &&
+             isValidVisibility(data.visibility);
+    }
+
+    function isValidMembership(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.projectId is string && data.projectId.size() >= 1 && data.projectId.size() <= 128 &&
+             data.projectName is string && data.projectName.size() >= 2 && data.projectName.size() <= 120 &&
+             data.role in ['VOLUNTEER', 'CARETAKER'];
+    }
+
+    function isValidSavedItem(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.itemType in ['REPORT', 'TREE', 'PROJECT', 'SPECIES'] &&
+             data.itemId is string && data.itemId.size() >= 1 && data.itemId.size() <= 128 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.subtitle is string && data.subtitle.size() <= 160;
+    }
+
+    function isValidNotification(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+             data.message is string && data.message.size() >= 1 && data.message.size() <= 300 &&
+             data.category in ['REPORT', 'TREE', 'PROJECT', 'SYSTEM'] &&
+             data.read is bool;
+    }
+
+    // ---- Users (Private Owner-Only Profiles & Subcollections) ----
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'countryCode', 'city', 'languageCode', 'themeMode', 'unitSystem', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'countryCode', 'city', 'languageCode', 'themeMode', 'unitSystem', 'interests', 'createdAt', 'updatedAt']) &&
+                       isValidTimestamp(incoming().createdAt) &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       request.auth.uid == userId &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'countryCode', 'city', 'languageCode', 'themeMode', 'unitSystem', 'interests', 'updatedAt']);
+
+      allow delete: if isSignedIn() && isValidId(userId) && request.auth.uid == userId;
+
+      match /projectMemberships/{projectId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(projectId) && request.auth.uid == userId;
+        allow list: if isSignedIn() && request.auth.uid == userId;
+
+        allow create: if isSignedIn() &&
+                         isValidId(userId) && isValidId(projectId) &&
+                         request.auth.uid == userId &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().projectId == projectId &&
+                         incoming().keys().hasAll(['userId', 'projectId', 'projectName', 'role', 'createdAt']) &&
+                         incoming().keys().hasOnly(['userId', 'projectId', 'projectName', 'role', 'createdAt']) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidMembership(incoming());
+
+        allow update: if false;
+        allow delete: if isSignedIn() && isValidId(userId) && isValidId(projectId) && request.auth.uid == userId;
+      }
+
+      match /savedItems/{savedId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(savedId) && request.auth.uid == userId;
+        allow list: if isSignedIn() && request.auth.uid == userId;
+
+        allow create: if isSignedIn() &&
+                         isValidId(userId) && isValidId(savedId) &&
+                         request.auth.uid == userId &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().keys().hasAll(['userId', 'itemType', 'itemId', 'title', 'subtitle', 'createdAt']) &&
+                         incoming().keys().hasOnly(['userId', 'itemType', 'itemId', 'title', 'subtitle', 'createdAt']) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidSavedItem(incoming());
+
+        allow update: if false;
+        allow delete: if isSignedIn() && isValidId(userId) && isValidId(savedId) && request.auth.uid == userId;
+      }
+
+      match /notifications/{notifId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(notifId) && request.auth.uid == userId;
+        allow list: if isSignedIn() && request.auth.uid == userId;
+
+        allow create: if isSignedIn() &&
+                         isValidId(userId) && isValidId(notifId) &&
+                         request.auth.uid == userId &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().keys().hasAll(['userId', 'title', 'message', 'category', 'read', 'createdAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'message', 'category', 'read', 'createdAt']) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidNotification(incoming());
+
+        allow update: if isSignedIn() &&
+                         isValidId(userId) && isValidId(notifId) &&
+                         request.auth.uid == userId &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidNotification(incoming()) &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+
+        allow delete: if isSignedIn() && isValidId(userId) && isValidId(notifId) && request.auth.uid == userId;
+      }
+    }
+
+    // ---- Shade Gap & Environmental Reports ----
+    match /reports/{reportId} {
+      allow get: if isSignedIn() && isValidId(reportId) &&
+                    (existing().userId == request.auth.uid || existing().visibility == 'PUBLIC');
+      allow list: if isSignedIn() &&
+                     (resource.data.userId == request.auth.uid || resource.data.visibility == 'PUBLIC');
+
+      allow create: if isSignedIn() &&
+                       isValidId(reportId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().status == 'SUBMITTED' &&
+                       incoming().keys().hasAll(['userId', 'reporterName', 'title', 'description', 'category', 'locationName', 'city', 'countryCode', 'latitude', 'longitude', 'exposureLevel', 'sunLevel', 'shadeLevel', 'priorityScore', 'priorityBand', 'scoringVersion', 'waterAvailable', 'status', 'visibility', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'reporterName', 'title', 'description', 'category', 'locationName', 'city', 'countryCode', 'latitude', 'longitude', 'exposureLevel', 'sunLevel', 'shadeLevel', 'priorityScore', 'priorityBand', 'scoringVersion', 'waterAvailable', 'status', 'visibility', 'createdAt', 'updatedAt']) &&
+                       isValidTimestamp(incoming().createdAt) &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       isValidReport(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(reportId) &&
+                       isValidReport(incoming()) &&
+                       existing().userId == request.auth.uid &&
+                       existing().status != 'RESOLVED' &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().status == existing().status &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'title', 'description', 'category', 'locationName', 'city', 'countryCode',
+                         'latitude', 'longitude', 'exposureLevel', 'sunLevel', 'shadeLevel',
+                         'priorityScore', 'priorityBand', 'scoringVersion', 'waterAvailable',
+                         'visibility', 'updatedAt'
+                       ]);
+
+      allow delete: if isSignedIn() && isValidId(reportId) && existing().userId == request.auth.uid;
+    }
+
+    // ---- Tree Passports ----
+    match /trees/{treeId} {
+      allow get: if isSignedIn() && isValidId(treeId) &&
+                    (existing().userId == request.auth.uid || existing().visibility == 'PUBLIC');
+      allow list: if isSignedIn() &&
+                     (resource.data.userId == request.auth.uid || resource.data.visibility == 'PUBLIC');
+
+      allow create: if isSignedIn() &&
+                       isValidId(treeId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().careLogCount == 0 &&
+                       incoming().keys().hasAll(['userId', 'treeCode', 'speciesId', 'commonName', 'scientificName', 'locationName', 'city', 'countryCode', 'latitude', 'longitude', 'plantedDate', 'heightMeters', 'canopyWidthMeters', 'healthState', 'notes', 'visibility', 'careLogCount', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'treeCode', 'speciesId', 'commonName', 'scientificName', 'locationName', 'city', 'countryCode', 'latitude', 'longitude', 'plantedDate', 'heightMeters', 'canopyWidthMeters', 'healthState', 'notes', 'visibility', 'careLogCount', 'createdAt', 'updatedAt']) &&
+                       isValidTimestamp(incoming().createdAt) &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       isValidTree(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(treeId) &&
+                       isValidTree(incoming()) &&
+                       existing().userId == request.auth.uid &&
+                       incoming().userId == existing().userId &&
+                       incoming().treeCode == existing().treeCode &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'locationName', 'city', 'countryCode', 'latitude', 'longitude',
+                         'heightMeters', 'canopyWidthMeters', 'healthState', 'notes',
+                         'visibility', 'careLogCount', 'updatedAt'
+                       ]);
+
+      allow delete: if isSignedIn() && isValidId(treeId) && existing().userId == request.auth.uid;
+
+      match /careLogs/{logId} {
+        allow get: if isSignedIn() && isValidId(treeId) && isValidId(logId) &&
+                      (existing().ownerId == request.auth.uid || existing().visibility == 'PUBLIC');
+        allow list: if isSignedIn() &&
+                       (resource.data.ownerId == request.auth.uid || resource.data.visibility == 'PUBLIC');
+
+        allow create: if isSignedIn() &&
+                         isValidId(treeId) && isValidId(logId) &&
+                         incoming().ownerId == request.auth.uid &&
+                         incoming().treeId == treeId &&
+                         incoming().keys().hasAll(['ownerId', 'treeId', 'actionType', 'healthState', 'note', 'visibility', 'createdAt']) &&
+                         incoming().keys().hasOnly(['ownerId', 'treeId', 'actionType', 'healthState', 'note', 'visibility', 'createdAt']) &&
+                         isValidTimestamp(incoming().createdAt) &&
+                         isValidCareLog(incoming()) &&
+                         exists(/databases/$(database)/documents/trees/$(treeId)) &&
+                         get(/databases/$(database)/documents/trees/$(treeId)).data.userId == request.auth.uid;
+
+        allow update: if false;
+        allow delete: if isSignedIn() && isValidId(treeId) && isValidId(logId) && existing().ownerId == request.auth.uid;
+      }
+    }
+
+    // ---- Community Planting Projects ----
+    match /projects/{projectId} {
+      allow get: if isSignedIn() && isValidId(projectId) &&
+                    (existing().userId == request.auth.uid || existing().visibility == 'PUBLIC');
+      allow list: if isSignedIn() &&
+                     (resource.data.userId == request.auth.uid || resource.data.visibility == 'PUBLIC');
+
+      allow create: if isSignedIn() &&
+                       isValidId(projectId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().verifiedPlantedCount == 0 &&
+                       incoming().keys().hasAll(['userId', 'name', 'organizingEntity', 'city', 'countryCode', 'description', 'maintenancePlan', 'latitude', 'longitude', 'targetTreeCount', 'verifiedPlantedCount', 'eventDateLabel', 'status', 'visibility', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'name', 'organizingEntity', 'city', 'countryCode', 'description', 'maintenancePlan', 'latitude', 'longitude', 'targetTreeCount', 'verifiedPlantedCount', 'eventDateLabel', 'status', 'visibility', 'createdAt', 'updatedAt']) &&
+                       isValidTimestamp(incoming().createdAt) &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       isValidProject(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(projectId) &&
+                       isValidProject(incoming()) &&
+                       existing().userId == request.auth.uid &&
+                       existing().status != 'ARCHIVED' &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().verifiedPlantedCount == existing().verifiedPlantedCount &&
+                       isValidTimestamp(incoming().updatedAt) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'name', 'organizingEntity', 'city', 'countryCode', 'description',
+                         'maintenancePlan', 'latitude', 'longitude', 'targetTreeCount',
+                         'eventDateLabel', 'status', 'visibility', 'updatedAt'
+                       ]);
+
+      allow delete: if isSignedIn() && isValidId(projectId) && existing().userId == request.auth.uid;
+    }
+  }
+}

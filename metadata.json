@@ -1,0 +1,6 @@
+{
+  "name": "Chhaon Global",
+  "description": "Global environmental community platform to discover shade gaps, submit verified reports, manage tree passports, join planting projects, and get Gemini-powered guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
